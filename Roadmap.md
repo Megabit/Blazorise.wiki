@@ -6,5 +6,5 @@
 - [ ] Implement missing card-image types
 
 ## Long term
-- [ ] Better components naming, eg. TextEdit to Text. (Waiting a Blazor for this)
+- [ ] Better components naming, eg. Button instead of SimpleButton (Waiting Blazor for this)
 - [ ] Completely remove JavaScript
