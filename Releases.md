@@ -1,4 +1,7 @@
-# Releases
+# Release Notes
+
+- [Release 0.2.1](#release-021)
+- [Release 0.2.0](#release-020)
 
 ### Release 0.2.1
 Smaller refactoring and bug fixes
