@@ -1,2 +1,1 @@
-* [[Introduction]]
-* [[Releases]]
+Entire documentation can be found on [Blazorise](https://blazorise.com/docs)
