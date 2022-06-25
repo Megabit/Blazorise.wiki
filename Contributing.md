@@ -20,6 +20,7 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 - Private fields : Camel Case : "exampleField"
 - Methods : Pascal Case : "ExampleMethod"
 - Properties : Pascal Case : "ExampleField"
+- Constants : Upper case, separate words with underscore : "EXAMPLE_CONSTANT"
 - Variables : Camel Case : "var exampleVariable"
 
 #### Coding
