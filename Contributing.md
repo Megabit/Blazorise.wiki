@@ -33,9 +33,9 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 #### Blazor
 When working with blazor components, it is prefered to separate the component into two files
 - TextEdit.razor (Mostly markup concerns and rendering/styling logic)
-- TextEdit.razor.cs (All the members, parameters and logic that make the component work)
+- TextEdit.razor.cs (All the members, parameters and logic that make the component work) - can be referred as **code-behind**
 
-We keep the main sections of our components separated by regions, please adhere to the following class template:
+We keep the main sections of our **code-behind** components separated by regions, please adhere to the following class template:
 ```
 public partial class MyComponent : BaseComponent
 {
