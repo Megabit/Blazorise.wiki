@@ -54,4 +54,5 @@ public partial class MyComponent : BaseComponent
 }
 ```
 ##### Blazorise styling:
-For component css prefer: `b-{component}` instead of `b-is-{component}`
+- For component css prefer: `b-{component}` instead of `b-is-{component}`
+- When working with classes and styling, the various providers must be taken into account, and if some styling or class may be different across providers, the `ClassProvider` and `StyleProvider` abstractions should be used.
