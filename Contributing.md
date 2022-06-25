@@ -52,3 +52,5 @@ For component css prefer: `b-{component}` instead of `b-is-{component}`
 - Prefer `is null` and `is not null` **over** `== null` and `!= null`
 - Prefer prefixless booleans for regular properties, example: `Loading` over `IsLoading`
   - Exception is when you provide a property getter, then it's good practice to prefix it, example : `IsLoading => Options?.Loading ?? Loading ?? false;`
+- Prefer null propagation : https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
+- Prefer target-typed new : https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
