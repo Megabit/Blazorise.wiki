@@ -41,9 +41,9 @@ public partial class MyComponent : BaseComponent
 For component css prefer: `b-{component}` instead of `b-is-{component}`
 
 #### Naming
-- Private fields : camelCase
-- Methods : PascalCase
-- Properties : PascalCase 
+- Private fields : Camel Case : "exampleField"
+- Methods : Pascal Case : "ExampleMethod"
+- Properties : Pascal Case : "ExampleField"
 
 #### Coding
 
