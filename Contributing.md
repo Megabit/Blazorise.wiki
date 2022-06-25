@@ -29,7 +29,7 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 - Prefer null propagation : https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
 - Prefer target-typed new : https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
 
-Blazorise plans to have RTL (Right To Left) support, as such, it's prefered to use `Start` over `Left` and `End` over `Right`, as those are terms that can be better used interchangeably between both LTR and RTL modes. This is of course preferred when coding layout related apis.
+Blazorise plans to have RTL (Right To Left) support, as such, when coding layout related apis, it's prefered to use `Start` over `Left` and `End` over `Right`, as those are terms that can be better used interchangeably between both LTR and RTL modes.
 
 #### Blazor
 When working with blazor components, it is prefered to separate the component into two files
