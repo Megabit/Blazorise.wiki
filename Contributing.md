@@ -29,6 +29,7 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 - Prefer null propagation : https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
 - Prefer target-typed new : https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
 
+Blazorise plans to have RTL (Right To Left) support, as such, it's prefered to use `Start` over `Left` and `End` over `Right`, as those are terms that can be better used interchangeably between both LTR and RTL modes. This is of course preferred when coding layout related apis.
 
 #### Blazor
 When working with blazor components, it is prefered to separate the component into two files
@@ -53,8 +54,10 @@ public partial class MyComponent : BaseComponent
   #endregion
 }
 ```
+
 ##### Render Fragments
 Preferably. should be suffixed Template. ex: `ItemTemplate`, `LoadingTemplate`
+
 ##### Blazorise styling:
 - For component css prefer: `b-{component}` instead of `b-is-{component}`
 - When working with classes and styling, the various providers must be taken into account, and if some styling or class may be different across providers, the `ClassProvider` and `StyleProvider` abstractions should be used.
