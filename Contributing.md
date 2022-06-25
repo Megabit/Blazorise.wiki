@@ -56,7 +56,7 @@ public partial class MyComponent : BaseComponent
 ```
 
 ##### Render Fragments
-Preferably. should be suffixed Template. ex: `ItemTemplate`, `LoadingTemplate`
+Preferably, these should be suffixed Template. ex: `ItemTemplate`, `LoadingTemplate`
 
 ##### Blazorise styling:
 - For component css prefer: `b-{component}` instead of `b-is-{component}`
