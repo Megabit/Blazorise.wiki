@@ -42,5 +42,6 @@ For component css prefer: `b-{component}` instead of `b-is-{component}`
 
 #### Coding
 
+- Prefer `is null` and `is not null` over `== null` and `!= null`
 - Prefer prefixless booleans for regular properties, example: `Loading` over `IsLoading`
   - Exception is when you provide a property getter, then it's good practice to prefix it, example : `IsLoading => Options?.Loading ?? Loading ?? false;`
