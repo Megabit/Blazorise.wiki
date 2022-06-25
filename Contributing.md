@@ -40,6 +40,11 @@ public partial class MyComponent : BaseComponent
 ##### Blazorise styling:
 For component css prefer: `b-{component}` instead of `b-is-{component}`
 
+#### Naming
+- Private fields : camelCase
+- Methods : PascalCase
+- Properties : PascalCase 
+
 #### Coding
 
 - Prefer `is null` and `is not null` **over** `== null` and `!= null`
