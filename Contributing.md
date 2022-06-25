@@ -16,6 +16,20 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 
 ### Coding conventions
 
+#### Naming
+- Private fields : Camel Case : "exampleField"
+- Methods : Pascal Case : "ExampleMethod"
+- Properties : Pascal Case : "ExampleField"
+
+#### Coding
+
+- Prefer `is null` and `is not null` **over** `== null` and `!= null`
+- Prefer prefixless booleans for regular properties, example: `Loading` over `IsLoading`
+  - Exception is when you provide a property getter, then it's good practice to prefix it, example : `IsLoading => Options?.Loading ?? Loading ?? false;`
+- Prefer null propagation : https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
+- Prefer target-typed new : https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
+
+
 #### Blazor
 When working with blazor components, it is prefered to separate the component into two files
 - TextEdit.razor (Mostly markup concerns and rendering/styling logic)
@@ -41,16 +55,3 @@ public partial class MyComponent : BaseComponent
 ```
 ##### Blazorise styling:
 For component css prefer: `b-{component}` instead of `b-is-{component}`
-
-#### Naming
-- Private fields : Camel Case : "exampleField"
-- Methods : Pascal Case : "ExampleMethod"
-- Properties : Pascal Case : "ExampleField"
-
-#### Coding
-
-- Prefer `is null` and `is not null` **over** `== null` and `!= null`
-- Prefer prefixless booleans for regular properties, example: `Loading` over `IsLoading`
-  - Exception is when you provide a property getter, then it's good practice to prefix it, example : `IsLoading => Options?.Loading ?? Loading ?? false;`
-- Prefer null propagation : https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
-- Prefer target-typed new : https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
