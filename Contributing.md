@@ -7,7 +7,7 @@ Please visit https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md to
 
 ## Conventions && Guidelines
 
-To reduce code complexity and improve readability we ask you that you follow our repository conventions and guidelines when submitting a pull request.
+To reduce code complexity and improve readability we ask you that you follow our repository conventions and guidelines when submitting a pull request. We will not refuse your pull request, however we may ask you that you review it, if it does not adhere to the conventions and guidelines.
 
 In order to keep improving our code base and keep up to date with modern practices, the following guidelines aren't set in stone and may change over time by refactoring the code base. We do take suggestions.
 
