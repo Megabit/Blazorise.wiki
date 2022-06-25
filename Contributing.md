@@ -37,6 +37,8 @@ public partial class MyComponent : BaseComponent
   #endregion
 }
 ```
+##### Blazorise styling:
+For component css prefer: `b-{component}` instead of `b-is-{component}`
 
 #### Coding
 
