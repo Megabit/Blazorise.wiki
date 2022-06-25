@@ -8,4 +8,37 @@ Please visit https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md to
 ## Conventions && Guidelines
 
 To reduce code complexity and improve readability we ask you that you follow our repository conventions and guidelines when submitting a pull request.
+
+### Formatting
 If possible, adhere to the provided **.editorconfig** formatting rules.
+
+### Coding conventions
+
+#### Blazor
+When working with blazor components, it is prefered to separate the component into two files
+- TextEdit.razor (Mostly markup concerns and rendering/styling logic)
+- TextEdit.razor.cs (All the members, parameters and logic that make the component work)
+
+We keep the main sections of our components separated by regions, please adhere to the following class template:
+```
+public partial class MyComponent : BaseComponent
+{
+  #region Members
+
+  #endregion
+  #region Constructors
+
+  #endregion
+  #region Methods
+
+  #endregion
+  #region Properties
+
+  #endregion
+}
+```
+
+#### Coding
+
+- Prefer prefixless booleans for regular properties, example: `Loading` over `IsLoading`
+  - Exception is when you provide a property getter, then it's good practice to prefix it, example : `IsLoading => Options?.Loading ?? Loading ?? false;`
