@@ -17,11 +17,16 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 ### Coding conventions
 
 #### Naming
-- Private fields : Camel Case : "exampleField"
-- Methods : Pascal Case : "ExampleMethod"
-- Properties : Pascal Case : "ExampleField"
-- Constants : Upper case, separate words with underscore : "EXAMPLE_CONSTANT"
-- Variables : Camel Case : "var exampleVariable"
+- Private fields : Camel Case 
+  - `private string exampleField`
+- Methods : Pascal Case
+  - `private void ExampleMethod()`
+- Properties : Pascal Case
+  - `public string ExampleField { get;set; }`
+- Constants : Upper case, separate words with underscore
+  - `public const string EXAMPLE_CONSTANT`
+- Variables : Camel Case 
+  - `var exampleVariable`
 
 #### Coding
 
