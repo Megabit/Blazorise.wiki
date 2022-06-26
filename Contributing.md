@@ -1,13 +1,13 @@
 ## Contributing to Blazorise
-We welcome contributions and any suggestions or feature requests you might have. Contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. This will be signed once you submit a PullRequest on our repository. For details about our CLA, please visit https://gist.github.com/stsrki/abfa5ce0f4a5cf1e6ac67b92f8eb5d63
+We welcome contributions and any suggestions or feature requests you might have. Contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to and actually do, grant us the rights to use your contribution. This will be signed once you submit a PullRequest on our repository. For details about our CLA, please visit https://gist.github.com/stsrki/abfa5ce0f4a5cf1e6ac67b92f8eb5d63
 
 
 ## Getting Started
-Please visit https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md to learn how to setup the required steps to contribute.
+Please visit https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md to learn how to set up the required steps to contribute.
 
 ## Conventions && Guidelines
 
-To reduce code complexity and improve readability we ask you that you follow our repository conventions and guidelines when submitting a pull request. We will not refuse your pull request, however we may ask you that you review it, if it does not adhere to the conventions and guidelines.
+To reduce code complexity and improve readability we ask that you follow our repository conventions and guidelines when submitting a pull request. We will not refuse your pull request, however, we may ask you that you review it, if it does not adhere to the conventions and guidelines.
 
 In order to keep improving our code base and keep up to date with modern practices, the following guidelines aren't set in stone and may change over time by refactoring the code base. We do take suggestions.
 
@@ -22,7 +22,7 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 - Methods : Pascal Case
   - `private void ExampleMethod()`
 - Properties : Pascal Case
-  - `public string ExampleField { get;set; }`
+  - `public string ExampleField { get; set; }`
 - Constants : Upper case, separate words with underscore
   - `public const string EXAMPLE_CONSTANT`
 - Variables : Camel Case 
@@ -31,17 +31,17 @@ If possible, adhere to the provided **.editorconfig** formatting rules.
 #### Coding
 
 - Prefer `is null` and `is not null` **over** `== null` and `!= null`
-- Prefer prefixless booleans for regular properties, example: `Loading` over `IsLoading`
-  - Exception is when you provide a property getter, then it's good practice to prefix it, example : `IsLoading => Options?.Loading ?? Loading ?? false;`
-- Prefer null propagation : https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
+- Prefer prefixless booleans for regular properties, for example: `Loading` over `IsLoading`
+  - Exception is when you provide a property getter, then it's good practice to prefix it, for example: `IsLoading => Options?.Loading ?? Loading ?? false;`
+- Prefer null propagation: https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
 - Prefer target-typed new : https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
 
-Blazorise plans to have RTL (Right To Left) support, as such, when coding layout related apis, it's prefered to use `Start` over `Left` and `End` over `Right`, as those are terms that can be better used interchangeably between both LTR and RTL modes.
+Blazorise plans to have RTL (Right To Left) support, as such, when coding layout-related APIs, it's preferred to use `Start` over `Left` and `End` over `Right`, as those are terms that can be better used interchangeably between both LTR and RTL modes.
 
 #### Blazor
-When working with blazor components, it is prefered to separate the component into two files
+When working with blazor components, it is preferred to separate the component into two files
 - `TextEdit.razor` (Mostly markup concerns and rendering/styling logic)
-- `TextEdit.razor.cs` (All the members, parameters and logic that make the component work) - can be referred as **code-behind**
+- `TextEdit.razor.cs` (All the members, parameters, and logic that make the component work) - can be referred as **code-behind**
 
 We keep the main sections of our **code-behind** components separated by regions, please adhere to the following class template:
 ```
@@ -50,12 +50,15 @@ public partial class MyComponent : BaseComponent
   #region Members
 
   #endregion
+
   #region Constructors
 
   #endregion
+
   #region Methods
 
   #endregion
+
   #region Properties
 
   #endregion
@@ -63,8 +66,8 @@ public partial class MyComponent : BaseComponent
 ```
 
 ##### Render Fragments
-Preferably, these should be suffixed Template. ex: `ItemTemplate`, `LoadingTemplate`
+Preferably, these should be suffixed `*Template`. ex: `ItemTemplate`, `LoadingTemplate`
 
 ##### Blazorise styling:
-- For component css prefer: `b-{component}` instead of `b-is-{component}`
+- For component CSS prefer: `b-{component}` instead of `b-is-{component}`
 - When working with classes and styling, the various providers must be taken into account, and if some styling or class may be different across providers, the `ClassProvider` and `StyleProvider` abstractions should be used.
