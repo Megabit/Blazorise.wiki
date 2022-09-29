@@ -71,3 +71,7 @@ Preferably, these should be suffixed `*Template`. ex: `ItemTemplate`, `LoadingTe
 ##### Blazorise styling:
 - For component CSS prefer: `b-{component}` instead of `b-is-{component}`
 - When working with classes and styling, the various providers must be taken into account, and if some styling or class may be different across providers, the `ClassProvider` and `StyleProvider` abstractions should be used.
+
+#### Public APIs
+Please do not change any public facing API in a way that it can break the consumer's code. These changes can be suggested, and should be carefully considered and integrated into a major release (i.e v1.0 / v2.0 / v3.0 and so on...).
+Any APIs that should be removed, should be first made Obsolete with the explicit reason and removed only in the next major release.
