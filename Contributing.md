@@ -74,4 +74,4 @@ Preferably, these should be suffixed `*Template`. ex: `ItemTemplate`, `LoadingTe
 
 #### Public APIs
 Please do not change any public facing API in a way that it can break the consumer's code. These changes can be suggested, and should be carefully considered and integrated into a major release (i.e v1.0 / v2.0 / v3.0 and so on...).
-Any APIs that should be removed, should be first made Obsolete with the explicit reason and removed only in the next major release.
+Any APIs that should be removed, should be first made `Obsolete` with the explicit reason and removed only in the next major release.
