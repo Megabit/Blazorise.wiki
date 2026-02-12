@@ -7,7 +7,7 @@ We welcome contributions and any suggestions or feature requests you might have.
 
 Please visit https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md to learn how to set up the required steps to contribute.
 
-## Conventions && Guidelines
+## Conventions & Guidelines
 
 To reduce code complexity and improve readability, we ask that you follow our repository conventions and guidelines when submitting a pull request. We will not refuse your pull request; however, we may ask you to review it if it does not adhere to the conventions and guidelines.
 
