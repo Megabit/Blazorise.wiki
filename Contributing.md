@@ -1,90 +1,164 @@
 ## Contributing to Blazorise
 
-We welcome contributions and any suggestions or feature requests you might have. Contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to and actually do grant us the rights to use your contribution. This will be signed once you submit a PullRequest on our repository. For details about our CLA, please visit https://gist.github.com/stsrki/abfa5ce0f4a5cf1e6ac67b92f8eb5d63
+We welcome contributions, ideas, and feature requests from the community. Blazorise thrives on collaboration, and we appreciate every effort to improve the project.
 
+All contributions require agreement to our Contributor License Agreement (CLA). By signing the CLA, you confirm that you have the right to grant us permission to use your contribution. The CLA will be presented automatically when you submit a Pull Request.
+
+For full CLA details, please review:
+[https://gist.github.com/stsrki/abfa5ce0f4a5cf1e6ac67b92f8eb5d63](https://gist.github.com/stsrki/abfa5ce0f4a5cf1e6ac67b92f8eb5d63)
 
 ## Getting Started
 
-Please visit https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md to learn how to set up the required steps to contribute.
+Before contributing, please review our official contribution guide:
+
+[https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md](https://github.com/Megabit/Blazorise/blob/master/CONTRIBUTING.md)
+
+This guide explains how to:
+
+* Set up the development environment
+* Build the solution
+* Run demo projects
+* Structure your Pull Request
+
+Please ensure the solution builds cleanly before submitting changes.
 
 ## Conventions & Guidelines
 
-To reduce code complexity and improve readability, we ask that you follow our repository conventions and guidelines when submitting a pull request. We will not refuse your pull request; however, we may ask you to review it if it does not adhere to the conventions and guidelines.
+To maintain readability, consistency, and long-term maintainability, we ask contributors to follow the repository conventions when submitting Pull Requests.
 
-In order to keep improving our code base and keep up to date with modern practices, the following guidelines aren't set in stone and may change over time by refactoring the code base. We do take suggestions.
+We will not reject contributions solely for style issues, but we may request adjustments to align with the established guidelines.
 
-### Formatting
-If possible, adhere to the provided **.editorconfig** formatting rules.
+These conventions may evolve over time as the codebase is refactored and modernized. Suggestions for improvement are always welcome.
 
-### Coding conventions
+## Formatting
 
-#### Naming
+Please adhere to the formatting rules defined in the provided `.editorconfig` file whenever possible.
 
-- Private fields: Camel Case 
-  - `private string exampleField`
-- Methods: Pascal Case
-  - `private void ExampleMethod()`
-- Properties: Pascal Case
-  - `public string ExampleField { get; set; }`
-- Constants: Upper case, separate words with underscore
-  - `public const string EXAMPLE_CONSTANT`
-- Variables: Camel Case 
-  - `var exampleVariable`
+## Coding Conventions
 
-#### Coding
+### Naming
 
-- Prefer `is null` and `is not null` **over** `== null` and `!= null`
-- Prefer prefixless booleans for regular properties, for example: `Loading` over `IsLoading`
-  - Exception is when you provide a property getter, then it's good practice to prefix it, for example: `IsLoading => Options?.Loading ?? Loading ?? false;`
-- Prefer null propagation: https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/style-rules/ide0031
-- Prefer target-typed new: https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/target-typed-new
+We follow consistent naming rules throughout the project:
 
-Blazorise plans to have RTL (Right To Left) support; as such, when coding layout-related APIs, it's preferred to use `Start` over `Left` and `End` over `Right`, as those are terms that can be better used interchangeably between both LTR and RTL modes.
+* Private fields use camelCase
+  `private string exampleField;`
 
-#### Blazor
+* Methods use PascalCase
+  `private void ExampleMethod()`
 
-When working with blazor components, it is preferred to separate the component into two files
+* Properties use PascalCase
+  `public string ExampleProperty { get; set; }`
 
-- `TextInput.razor` (Mostly markup concerns and rendering/styling logic)
-- `TextInput.razor.cs` (All the members, parameters, and logic that make the component work) - can be referred as **code-behind**
+* Constants use UPPER_CASE with underscores
+  `public const string EXAMPLE_CONSTANT`
 
-We keep the main sections of our **code-behind** components separated by regions. Please adhere to the following class template:
-```
-public partial class MyComponent: BaseComponent
+* Local variables use camelCase
+  `var exampleVariable = ...;`
+
+### General Coding Guidelines
+
+* Prefer `is null` / `is not null` over `== null` / `!= null`
+* Prefer null propagation where applicable
+* Prefer target-typed `new` when clarity is preserved
+* Avoid unnecessary verbosity
+* Keep methods focused and readable
+
+For boolean properties:
+
+* Prefer prefixless names for simple properties (e.g., `Loading` instead of `IsLoading`)
+* If exposing a computed getter, the `Is` prefix is appropriate
+  `IsLoading => Options?.Loading ?? Loading ?? false;`
+
+### RTL Support Considerations
+
+Blazorise supports (and plans further support for) Right-To-Left layouts.
+
+When designing layout-related APIs:
+
+* Prefer `Start` over `Left`
+* Prefer `End` over `Right`
+
+These terms are direction-agnostic and work for both LTR and RTL environments.
+
+## Blazor Component Structure
+
+When creating or modifying components, separate markup and logic into two files:
+
+* `ComponentName.razor` — markup and rendering concerns
+* `ComponentName.razor.cs` — parameters, members, and component logic (code-behind)
+
+This separation improves maintainability and readability.
+
+### Code-Behind Structure
+
+Code-behind files should follow this region structure:
+
+```csharp
+public partial class MyComponent : BaseComponent
 {
-  #region Members
+    #region Members
 
-  #endregion
+    #endregion
 
-  #region Constructors
+    #region Constructors
 
-  #endregion
+    #endregion
 
-  #region Methods
+    #region Methods
 
-  #endregion
+    #endregion
 
-  #region Properties
+    #region Properties
 
-  #endregion
+    #endregion
 }
 ```
 
-##### Render Fragments
+Keeping a consistent layout makes navigation and maintenance easier across the entire codebase.
 
-Preferably, these should be suffixed `*Template`. ex: `ItemTemplate`, `LoadingTemplate`
+## Render Fragments
 
-##### Blazorise styling:
+RenderFragment parameters should use the `*Template` suffix for clarity and consistency.
 
-- For component CSS prefer: `b-{component}` instead of `b-is-{component}`
-- When working with classes and styling, the various providers must be taken into account, and if some styling or class may be different across providers, the `ClassProvider` and `StyleProvider` abstractions should be used.
+Examples:
 
-###### Blazorise css naming:
+* `ItemTemplate`
+* `LoadingTemplate`
+* `HeaderTemplate`
 
-Try to stick with the naming or convention of any 3rd-party library, if applicable. 
-The b- prefix naming convention should be used only in `Blazorise.csproj`, a core library. This is because we don't know which CSS framework is running there. So we add a prefix to make it more explicit.
+## Styling & CSS Conventions
 
-### Public APIs
+### Component CSS Naming
 
-Please do not change any public-facing API in a way that it can break the consumer's code. These changes can be suggested and should be carefully considered and integrated into a major release (e.g., v1.0 / v2.0 / v3.0, and so on).
-Any APIs that should be removed should first be marked `Obsolete` with an explicit reason, and removed only in the next major release.
+* Prefer `b-{component}` instead of `b-is-{component}`
+
+### Provider Awareness
+
+Blazorise supports multiple CSS providers. When working with styling or classes:
+
+* Avoid hardcoding provider-specific class names
+* Use `ClassProvider` and `StyleProvider` abstractions where differences exist between providers
+
+This ensures cross-provider compatibility.
+
+### CSS Naming Rules
+
+Follow the naming conventions of the underlying CSS framework when applicable.
+
+The `b-` prefix is used only in the `Blazorise.csproj` core library because the CSS framework is unknown at that level. The prefix ensures clarity and avoids conflicts.
+
+## Public API Stability
+
+Backward compatibility is extremely important.
+
+Please do not introduce breaking changes to public APIs without careful consideration.
+
+If a change is necessary:
+
+* Propose it clearly in a discussion or issue
+* Mark APIs as `[Obsolete("Reason here")]`
+* Remove obsolete APIs only in the next major release
+
+Breaking changes should only be introduced in major version increments (v1.x → v2.x, etc.).
+
+Maintaining API stability is essential for teams building long-lived applications on Blazorise.
