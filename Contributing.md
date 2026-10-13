@@ -49,8 +49,7 @@ We follow consistent naming rules throughout the project:
 * Properties use PascalCase
   `public string ExampleProperty { get; set; }`
 
-* Constants use UPPER_CASE with underscores
-  `public const string EXAMPLE_CONSTANT`
+* Constants follow the existing naming convention of the affected type. The codebase contains PascalCase names such as `DefaultHoverCloseDelay` and legacy UPPER_CASE names such as `DEFAULT_DATETIME_DISPLAY_FORMAT`. Avoid renaming existing public constants solely for style.
 
 * Local variables use camelCase
   `var exampleVariable = ...;`
@@ -145,7 +144,7 @@ This ensures cross-provider compatibility.
 
 Follow the naming conventions of the underlying CSS framework when applicable.
 
-The `b-` prefix is used only in the `Blazorise.csproj` core library because the CSS framework is unknown at that level. The prefix ensures clarity and avoids conflicts.
+The `b-` prefix is used for shared styling in the core library and extensions, such as `b-tree-view`, where the CSS framework is unknown. Provider-owned selectors and runtime hooks must use the underlying CSS framework's native naming convention and prefix, such as `ant-*` for AntDesign. Do not introduce shared `b-*` names for provider-specific styling.
 
 ## Public API Stability
 
